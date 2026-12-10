@@ -247,7 +247,7 @@ PHP_MSHUTDOWN_FUNCTION(expect)
 PHP_RINIT_FUNCTION(expect)
 {
 	if (!EXPECT_G(logfile_stream)) {
-		char *logfile = zend_ini_string("expect.logfile", sizeof("expect.logfile") - 1, 0);
+		const char *logfile = zend_ini_string("expect.logfile", sizeof("expect.logfile") - 1, 0);
 		if (logfile && strlen(logfile) > 0) {
 			php_stream *stream = php_stream_open_wrapper(logfile, "a", 0, NULL);
 			if (stream) {
@@ -296,8 +296,6 @@ PHP_FUNCTION(expect_popen)
 #else
 	zval *z_pid;
 #endif
-
-	if (ZEND_NUM_ARGS() != 1) { WRONG_PARAM_COUNT; }
 
 #if PHP_MAJOR_VERSION >= 7
     if (zend_parse_parameters (ZEND_NUM_ARGS() TSRMLS_CC, "S", &command) == FAILURE) {
@@ -355,8 +353,6 @@ PHP_FUNCTION(expect_expectl)
 #if PHP_MAJOR_VERSION >= 7
 	HashPosition pos;
 #endif
-
-	if (ZEND_NUM_ARGS() < 2 || ZEND_NUM_ARGS() > 3) { WRONG_PARAM_COUNT; }
 
 	if (zend_parse_parameters (ZEND_NUM_ARGS() TSRMLS_CC, "ra|z/", &z_stream, &z_cases, &z_match) == FAILURE) {
 		return;

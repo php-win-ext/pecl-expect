@@ -29,6 +29,7 @@ Maintained PHP Versions compatibility:
 | 8.3         | yes :white_check_mark: |
 | 8.4         | yes :white_check_mark: |
 | 8.5         | yes :white_check_mark: |
+| 8.6         | yes :white_check_mark: |
 
 Installation system support:
 
